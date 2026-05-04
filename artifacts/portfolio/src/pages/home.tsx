@@ -2,7 +2,9 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Video, Mic, PenTool, Code, Instagram, Facebook, MessageCircle, Menu, X } from "lucide-react";
 import profilePhoto from "@assets/Picsart_26-05-04_08-31-50-243_1777880081499.png";
-import profileIcon from "@assets/New_Project_[BD24D3A]_1777880145387.png";
+import profileIcon from "@assets/Picsart_25-12-06_14-11-49-979_1777883607178.jpg";
+
+const LIGHT_BLUE = "rgb(113, 177, 201)";
 
 const NAV_ITEMS = ["Home", "About", "Skills", "Works", "Services", "Contact"];
 
@@ -50,8 +52,9 @@ function Sidebar({ active, onNav }: { active: string; onNav: (s: string) => void
       <div className="mb-6">
         <img
           src={profileIcon}
-          alt="Nardsh logo"
-          className="w-14 h-14 rounded-full object-cover border-2 border-yellow-400"
+          alt="Nerdsh logo"
+          className="w-14 h-14 rounded-full object-cover border-2"
+          style={{ borderColor: LIGHT_BLUE }}
           data-testid="img-sidebar-logo"
         />
       </div>
@@ -108,7 +111,7 @@ export default function Home() {
       <div className="md:hidden fixed top-0 left-0 right-0 z-30 bg-white border-b border-gray-200 flex items-center justify-between px-4 py-3">
         <div className="flex items-center gap-2">
           <img src={profileIcon} alt="logo" className="w-8 h-8 rounded-full border border-yellow-400" />
-          <span className="font-bold text-sm uppercase tracking-widest">Nardsh</span>
+          <span className="font-bold text-sm uppercase tracking-widest">Nerdsh</span>
         </div>
         <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} data-testid="button-mobile-menu">
           {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -145,7 +148,7 @@ export default function Home() {
             >
               <p className="text-gray-400 font-semibold uppercase tracking-widest text-sm mb-2" data-testid="text-hero-greeting">Hi There!</p>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-black uppercase leading-tight mb-3" data-testid="text-hero-name">
-                I'm <span className="text-yellow-400">Nardsh</span>
+                I'm <span className="text-yellow-400">Nerdsh</span>
               </h1>
               <div className="inline-block bg-yellow-400 text-black text-xs font-bold uppercase tracking-widest px-3 py-1 mb-5" data-testid="badge-role">
                 Content Creator / Digital Creative
@@ -169,10 +172,10 @@ export default function Home() {
               transition={{ duration: 0.6, delay: 0.2 }}
             >
               <div className="relative w-52 h-52 md:w-64 md:h-64">
-                <div className="absolute inset-0 rounded-full border-4 border-yellow-400"></div>
+                <div className="absolute inset-0 rounded-full border-4" style={{ borderColor: LIGHT_BLUE }}></div>
                 <img
                   src={profilePhoto}
-                  alt="Amine Kadi - Nardsh"
+                  alt="Amine Kadi - Nerdsh"
                   className="w-full h-full rounded-full object-cover"
                   data-testid="img-hero-profile"
                 />
@@ -191,14 +194,14 @@ export default function Home() {
               transition={{ duration: 0.5 }}
             >
               <div className="flex items-center gap-4 mb-10">
-                <div className="w-1 h-10 bg-yellow-400"></div>
+                <div className="w-1 h-10" style={{ backgroundColor: LIGHT_BLUE }}></div>
                 <h2 className="text-3xl md:text-4xl font-black uppercase" data-testid="text-about-heading">About Me</h2>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
                 <div>
                   <p className="text-gray-600 leading-relaxed mb-6 text-sm" data-testid="text-about-desc">
-                    I'm <strong>Amine Kadi</strong>, known as Nardsh — a content creator and digital creative specializing in design, video editing, and artistic work. My goal is to develop my skills, expand my opportunities, and build a strong presence in freelancing and content creation.
+                    I'm <strong>Amine Kadi</strong>, known as Nerdsh — a content creator and digital creative specializing in design, video editing, and artistic work. My goal is to develop my skills, expand my opportunities, and build a strong presence in freelancing and content creation.
                   </p>
                   <p className="text-gray-600 leading-relaxed text-sm">
                     I work entirely on mobile — proof that creativity isn't about the tools you have, it's about what you do with them.
@@ -255,7 +258,7 @@ export default function Home() {
               transition={{ duration: 0.5 }}
             >
               <div className="flex items-center gap-4 mb-10">
-                <div className="w-1 h-10 bg-yellow-400"></div>
+                <div className="w-1 h-10" style={{ backgroundColor: LIGHT_BLUE }}></div>
                 <h2 className="text-3xl md:text-4xl font-black uppercase" data-testid="text-skills-heading">Skills</h2>
               </div>
 
@@ -295,7 +298,7 @@ export default function Home() {
               transition={{ duration: 0.5 }}
             >
               <div className="flex items-center gap-4 mb-10">
-                <div className="w-1 h-10 bg-yellow-400"></div>
+                <div className="w-1 h-10" style={{ backgroundColor: LIGHT_BLUE }}></div>
                 <h2 className="text-3xl md:text-4xl font-black uppercase" data-testid="text-works-heading">Works</h2>
               </div>
 
@@ -331,7 +334,7 @@ export default function Home() {
               transition={{ duration: 0.5 }}
             >
               <div className="flex items-center gap-4 mb-10">
-                <div className="w-1 h-10 bg-yellow-400"></div>
+                <div className="w-1 h-10" style={{ backgroundColor: LIGHT_BLUE }}></div>
                 <h2 className="text-3xl md:text-4xl font-black uppercase" data-testid="text-services-heading">Services</h2>
               </div>
 
@@ -393,7 +396,7 @@ export default function Home() {
               transition={{ duration: 0.5 }}
             >
               <div className="flex items-center gap-4 mb-10">
-                <div className="w-1 h-10 bg-yellow-400"></div>
+                <div className="w-1 h-10" style={{ backgroundColor: LIGHT_BLUE }}></div>
                 <h2 className="text-3xl md:text-4xl font-black uppercase" data-testid="text-contact-heading">Contact</h2>
               </div>
 
@@ -417,7 +420,7 @@ export default function Home() {
 
                 <div className="text-right">
                   <div className="text-xs uppercase tracking-widest text-gray-500 mb-2">Thanks for visiting</div>
-                  <div className="text-2xl font-black text-yellow-400">NARDSH</div>
+                  <div className="text-2xl font-black text-yellow-400">NERDSH</div>
                   <div className="text-xs text-gray-600 mt-2">© {new Date().getFullYear()} Amine Kadi</div>
                 </div>
               </div>
