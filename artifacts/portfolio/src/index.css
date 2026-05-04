@@ -89,3 +89,10 @@
     @apply font-sans antialiased bg-background text-foreground;
   }
 }
+
+.lb-bg { background-color: rgb(113, 177, 201); }
+.lb-text { color: rgb(113, 177, 201); }
+.lb-border { border-color: rgb(113, 177, 201); }
+.hover-lb-bg:hover { background-color: rgb(113, 177, 201); color: white; border-color: rgb(113, 177, 201); }
+.hover-lb-text:hover { color: rgb(113, 177, 201); }
+.hover-lb-border:hover { border-color: rgb(113, 177, 201); }

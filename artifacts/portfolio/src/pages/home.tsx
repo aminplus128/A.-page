@@ -4,7 +4,7 @@ import { Video, Mic, PenTool, Code, Instagram, Facebook, MessageCircle, Menu, X 
 import profilePhoto from "@assets/Picsart_26-05-04_08-31-50-243_1777880081499.png";
 import profileIcon from "@assets/Picsart_25-12-06_14-11-49-979_1777883607178.jpg";
 
-const LIGHT_BLUE = "rgb(113, 177, 201)";
+const LB = "rgb(113, 177, 201)";
 
 const NAV_ITEMS = ["Home", "About", "Skills", "Works", "Services", "Contact"];
 
@@ -46,6 +46,12 @@ const projects = [
   },
 ];
 
+const CONTACTS = {
+  instagram: "https://www.instagram.com/amin.lrx28?igsh=MXBwdmQycWlzaWVpNg==",
+  facebook: "https://www.facebook.com/takakura.ken.927528",
+  whatsapp: "https://wa.me/213798227026",
+};
+
 function Sidebar({ active, onNav }: { active: string; onNav: (s: string) => void }) {
   return (
     <aside className="flex flex-col items-center py-8 px-4 bg-white border-r border-gray-200 h-full">
@@ -54,7 +60,7 @@ function Sidebar({ active, onNav }: { active: string; onNav: (s: string) => void
           src={profileIcon}
           alt="Nerdsh logo"
           className="w-14 h-14 rounded-full object-cover border-2"
-          style={{ borderColor: LIGHT_BLUE }}
+          style={{ borderColor: LB }}
           data-testid="img-sidebar-logo"
         />
       </div>
@@ -64,24 +70,28 @@ function Sidebar({ active, onNav }: { active: string; onNav: (s: string) => void
             key={item}
             onClick={() => onNav(item)}
             data-testid={`nav-link-${item.toLowerCase()}`}
-            className={`text-left text-xs font-semibold uppercase tracking-widest px-3 py-2 rounded transition-all ${
+            className="text-left text-xs font-semibold uppercase tracking-widest px-3 py-2 rounded transition-all"
+            style={
               active === item
-                ? "bg-yellow-400 text-black"
-                : "text-gray-500 hover:text-black hover:bg-gray-100"
-            }`}
+                ? { backgroundColor: LB, color: "white" }
+                : {}
+            }
           >
-            {item}
+            {active !== item && (
+              <span className="text-gray-500 hover:text-black">{item}</span>
+            )}
+            {active === item && item}
           </button>
         ))}
       </nav>
       <div className="flex flex-col gap-3 mt-6" data-testid="sidebar-socials">
-        <a href="#" data-testid="sidebar-link-instagram" className="text-gray-400 hover:text-yellow-500 transition-colors">
+        <a href={CONTACTS.instagram} target="_blank" rel="noreferrer" data-testid="sidebar-link-instagram" className="text-gray-400 hover-lb-text transition-colors">
           <Instagram className="w-4 h-4" />
         </a>
-        <a href="#" data-testid="sidebar-link-facebook" className="text-gray-400 hover:text-yellow-500 transition-colors">
+        <a href={CONTACTS.facebook} target="_blank" rel="noreferrer" data-testid="sidebar-link-facebook" className="text-gray-400 hover-lb-text transition-colors">
           <Facebook className="w-4 h-4" />
         </a>
-        <a href="#" data-testid="sidebar-link-whatsapp" className="text-gray-400 hover:text-yellow-500 transition-colors">
+        <a href={CONTACTS.whatsapp} target="_blank" rel="noreferrer" data-testid="sidebar-link-whatsapp" className="text-gray-400 hover-lb-text transition-colors">
           <MessageCircle className="w-4 h-4" />
         </a>
       </div>
@@ -110,7 +120,7 @@ export default function Home() {
       {/* Mobile Top Bar */}
       <div className="md:hidden fixed top-0 left-0 right-0 z-30 bg-white border-b border-gray-200 flex items-center justify-between px-4 py-3">
         <div className="flex items-center gap-2">
-          <img src={profileIcon} alt="logo" className="w-8 h-8 rounded-full border border-yellow-400" />
+          <img src={profileIcon} alt="logo" className="w-8 h-8 rounded-full border" style={{ borderColor: LB }} />
           <span className="font-bold text-sm uppercase tracking-widest">Nerdsh</span>
         </div>
         <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} data-testid="button-mobile-menu">
@@ -125,7 +135,7 @@ export default function Home() {
             <button
               key={item}
               onClick={() => scrollToSection(item)}
-              className="text-left text-xs font-semibold uppercase tracking-widest px-3 py-2 rounded hover:bg-yellow-400 transition-all"
+              className="text-left text-xs font-semibold uppercase tracking-widest px-3 py-2 rounded hover-lb-bg transition-all"
               data-testid={`mobile-nav-${item.toLowerCase()}`}
             >
               {item}
@@ -148,9 +158,13 @@ export default function Home() {
             >
               <p className="text-gray-400 font-semibold uppercase tracking-widest text-sm mb-2" data-testid="text-hero-greeting">Hi There!</p>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-black uppercase leading-tight mb-3" data-testid="text-hero-name">
-                I'm <span className="text-yellow-400">Nerdsh</span>
+                I'm <span style={{ color: LB }}>Nerdsh</span>
               </h1>
-              <div className="inline-block bg-yellow-400 text-black text-xs font-bold uppercase tracking-widest px-3 py-1 mb-5" data-testid="badge-role">
+              <div
+                className="inline-block text-white text-xs font-bold uppercase tracking-widest px-3 py-1 mb-5"
+                style={{ backgroundColor: LB }}
+                data-testid="badge-role"
+              >
                 Content Creator / Digital Creative
               </div>
               <p className="text-gray-500 text-sm leading-relaxed mb-8 max-w-sm" data-testid="text-hero-desc">
@@ -158,7 +172,7 @@ export default function Home() {
               </p>
               <button
                 onClick={() => scrollToSection("Contact")}
-                className="bg-black text-white text-xs font-bold uppercase tracking-widest px-6 py-3 hover:bg-yellow-400 hover:text-black transition-all"
+                className="bg-black text-white text-xs font-bold uppercase tracking-widest px-6 py-3 hover-lb-bg transition-all"
                 data-testid="button-hero-contact"
               >
                 Contact Me
@@ -172,7 +186,7 @@ export default function Home() {
               transition={{ duration: 0.6, delay: 0.2 }}
             >
               <div className="relative w-52 h-52 md:w-64 md:h-64">
-                <div className="absolute inset-0 rounded-full border-4" style={{ borderColor: LIGHT_BLUE }}></div>
+                <div className="absolute inset-0 rounded-full border-4" style={{ borderColor: LB }}></div>
                 <img
                   src={profilePhoto}
                   alt="Amine Kadi - Nerdsh"
@@ -194,7 +208,7 @@ export default function Home() {
               transition={{ duration: 0.5 }}
             >
               <div className="flex items-center gap-4 mb-10">
-                <div className="w-1 h-10" style={{ backgroundColor: LIGHT_BLUE }}></div>
+                <div className="w-1 h-10" style={{ backgroundColor: LB }}></div>
                 <h2 className="text-3xl md:text-4xl font-black uppercase" data-testid="text-about-heading">About Me</h2>
               </div>
 
@@ -215,7 +229,7 @@ export default function Home() {
                       { label: "Device", value: "Mobile" },
                     ].map((stat) => (
                       <div key={stat.label} className="bg-white border border-gray-200 p-4" data-testid={`stat-${stat.label.toLowerCase()}`}>
-                        <div className="text-xl font-black text-yellow-500">{stat.value}</div>
+                        <div className="text-xl font-black" style={{ color: LB }}>{stat.value}</div>
                         <div className="text-xs text-gray-400 uppercase tracking-widest mt-1">{stat.label}</div>
                       </div>
                     ))}
@@ -223,18 +237,23 @@ export default function Home() {
                 </div>
 
                 <div>
-                  <div className="bg-yellow-400 text-black text-xs font-bold uppercase tracking-widest px-3 py-1 inline-block mb-4">Tools I Use</div>
+                  <div
+                    className="text-white text-xs font-bold uppercase tracking-widest px-3 py-1 inline-block mb-4"
+                    style={{ backgroundColor: LB }}
+                  >
+                    Tools I Use
+                  </div>
                   <div className="grid grid-cols-2 gap-3" data-testid="list-tools">
                     {["Godot", "Alight Motion", "PicsArt", "IbisPaint"].map((tool) => (
                       <div key={tool} className="flex items-center gap-2 bg-white border border-gray-200 px-4 py-3">
-                        <div className="w-2 h-2 bg-yellow-400 rounded-full shrink-0"></div>
+                        <div className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: LB }}></div>
                         <span className="text-sm font-semibold">{tool}</span>
                       </div>
                     ))}
                   </div>
 
                   <div className="mt-6 bg-black text-white p-5">
-                    <div className="text-xs font-bold uppercase tracking-widest text-yellow-400 mb-3">Work Style</div>
+                    <div className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: LB }}>Work Style</div>
                     <ul className="space-y-2 text-sm text-gray-300">
                       <li>— Independent & focused</li>
                       <li>— Committed to deadlines</li>
@@ -258,7 +277,7 @@ export default function Home() {
               transition={{ duration: 0.5 }}
             >
               <div className="flex items-center gap-4 mb-10">
-                <div className="w-1 h-10" style={{ backgroundColor: LIGHT_BLUE }}></div>
+                <div className="w-1 h-10" style={{ backgroundColor: LB }}></div>
                 <h2 className="text-3xl md:text-4xl font-black uppercase" data-testid="text-skills-heading">Skills</h2>
               </div>
 
@@ -267,14 +286,15 @@ export default function Home() {
                   <div key={skill.name} data-testid={`skill-${skill.name.toLowerCase().replace(" ", "-")}`}>
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
-                        <skill.icon className="w-4 h-4 text-yellow-500" />
+                        <skill.icon className="w-4 h-4" style={{ color: LB } as React.CSSProperties} />
                         <span className="text-sm font-semibold">{skill.name}</span>
                       </div>
                       <span className="text-xs font-bold text-gray-400">{skill.score * 10}%</span>
                     </div>
                     <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
                       <motion.div
-                        className="h-full bg-yellow-400 rounded-full"
+                        className="h-full rounded-full"
+                        style={{ backgroundColor: LB }}
                         initial={{ width: 0 }}
                         whileInView={{ width: `${skill.score * 10}%` }}
                         viewport={{ once: true }}
@@ -298,7 +318,7 @@ export default function Home() {
               transition={{ duration: 0.5 }}
             >
               <div className="flex items-center gap-4 mb-10">
-                <div className="w-1 h-10" style={{ backgroundColor: LIGHT_BLUE }}></div>
+                <div className="w-1 h-10" style={{ backgroundColor: LB }}></div>
                 <h2 className="text-3xl md:text-4xl font-black uppercase" data-testid="text-works-heading">Works</h2>
               </div>
 
@@ -306,7 +326,7 @@ export default function Home() {
                 {projects.map((p, idx) => (
                   <motion.div
                     key={p.id}
-                    className="bg-white border border-gray-200 p-6 hover:border-yellow-400 hover:shadow-md transition-all cursor-default"
+                    className="bg-white border border-gray-200 p-6 hover-lb-border hover:shadow-md transition-all cursor-default"
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -314,7 +334,12 @@ export default function Home() {
                     data-testid={`card-project-${p.id}`}
                   >
                     <div className="text-3xl font-black text-gray-100 mb-3">{p.number}</div>
-                    <div className="inline-block bg-yellow-400 text-black text-xs font-bold uppercase tracking-widest px-2 py-0.5 mb-3">{p.tag}</div>
+                    <div
+                      className="inline-block text-white text-xs font-bold uppercase tracking-widest px-2 py-0.5 mb-3"
+                      style={{ backgroundColor: LB }}
+                    >
+                      {p.tag}
+                    </div>
                     <h3 className="text-base font-bold mb-2">{p.title}</h3>
                     <p className="text-gray-500 text-sm leading-relaxed">{p.desc}</p>
                   </motion.div>
@@ -334,45 +359,45 @@ export default function Home() {
               transition={{ duration: 0.5 }}
             >
               <div className="flex items-center gap-4 mb-10">
-                <div className="w-1 h-10" style={{ backgroundColor: LIGHT_BLUE }}></div>
+                <div className="w-1 h-10" style={{ backgroundColor: LB }}></div>
                 <h2 className="text-3xl md:text-4xl font-black uppercase" data-testid="text-services-heading">Services</h2>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-                <div className="border border-gray-200 p-7 hover:border-yellow-400 transition-all" data-testid="service-video">
+                <div className="border border-gray-200 p-7 hover-lb-border transition-all" data-testid="service-video">
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 bg-yellow-400 flex items-center justify-center">
-                      <Video className="w-5 h-5 text-black" />
+                    <div className="w-10 h-10 flex items-center justify-center" style={{ backgroundColor: LB }}>
+                      <Video className="w-5 h-5 text-white" />
                     </div>
                     <h3 className="font-black text-lg uppercase">Video Editing</h3>
                   </div>
                   <ul className="text-sm text-gray-500 space-y-2">
-                    <li className="flex gap-2"><span className="text-yellow-500 font-bold">—</span> Short-form (YouTube / Reels)</li>
-                    <li className="flex gap-2"><span className="text-yellow-500 font-bold">—</span> Creative ideas based on client needs</li>
-                    <li className="flex gap-2"><span className="text-yellow-500 font-bold">—</span> Delivery depends on complexity</li>
+                    <li className="flex gap-2"><span className="font-bold" style={{ color: LB }}>—</span> Short-form (YouTube / Reels)</li>
+                    <li className="flex gap-2"><span className="font-bold" style={{ color: LB }}>—</span> Creative ideas based on client needs</li>
+                    <li className="flex gap-2"><span className="font-bold" style={{ color: LB }}>—</span> Delivery depends on complexity</li>
                   </ul>
                 </div>
 
-                <div className="border border-gray-200 p-7 hover:border-yellow-400 transition-all" data-testid="service-voice">
+                <div className="border border-gray-200 p-7 hover-lb-border transition-all" data-testid="service-voice">
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 bg-yellow-400 flex items-center justify-center">
-                      <Mic className="w-5 h-5 text-black" />
+                    <div className="w-10 h-10 flex items-center justify-center" style={{ backgroundColor: LB }}>
+                      <Mic className="w-5 h-5 text-white" />
                     </div>
                     <h3 className="font-black text-lg uppercase">Voice Acting</h3>
                   </div>
                   <ul className="text-sm text-gray-500 space-y-2">
-                    <li className="flex gap-2"><span className="text-yellow-500 font-bold">—</span> Voice type: Calm, expressive</li>
-                    <li className="flex gap-2"><span className="text-yellow-500 font-bold">—</span> Languages: Arabic / English</li>
-                    <li className="flex gap-2"><span className="text-yellow-500 font-bold">—</span> Samples available upon request</li>
+                    <li className="flex gap-2"><span className="font-bold" style={{ color: LB }}>—</span> Voice type: Calm, expressive</li>
+                    <li className="flex gap-2"><span className="font-bold" style={{ color: LB }}>—</span> Languages: Arabic / English</li>
+                    <li className="flex gap-2"><span className="font-bold" style={{ color: LB }}>—</span> Samples available upon request</li>
                   </ul>
                 </div>
               </div>
 
-              <div className="bg-yellow-400 px-7 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4" data-testid="pricing-banner">
+              <div className="px-7 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4" style={{ backgroundColor: LB }} data-testid="pricing-banner">
                 <div>
-                  <div className="text-xs font-bold uppercase tracking-widest text-black/60 mb-1">Pricing</div>
-                  <div className="text-2xl font-black text-black">Starting from $8 – $10</div>
-                  <div className="text-sm text-black/70 mt-1">Depending on project complexity</div>
+                  <div className="text-xs font-bold uppercase tracking-widest text-white/70 mb-1">Pricing</div>
+                  <div className="text-2xl font-black text-white">Starting from $8 – $10</div>
+                  <div className="text-sm text-white/80 mt-1">Depending on project complexity</div>
                 </div>
                 <button
                   onClick={() => scrollToSection("Contact")}
@@ -396,7 +421,7 @@ export default function Home() {
               transition={{ duration: 0.5 }}
             >
               <div className="flex items-center gap-4 mb-10">
-                <div className="w-1 h-10" style={{ backgroundColor: LIGHT_BLUE }}></div>
+                <div className="w-1 h-10" style={{ backgroundColor: LB }}></div>
                 <h2 className="text-3xl md:text-4xl font-black uppercase" data-testid="text-contact-heading">Contact</h2>
               </div>
 
@@ -406,21 +431,40 @@ export default function Home() {
                     Feel free to reach out via any of the platforms below. Ready to discuss your next project.
                   </p>
                   <div className="flex gap-4" data-testid="list-socials">
-                    <a href="#" data-testid="link-instagram" className="w-11 h-11 border border-gray-700 flex items-center justify-center hover:bg-yellow-400 hover:border-yellow-400 hover:text-black transition-all">
+                    <a
+                      href={CONTACTS.instagram}
+                      target="_blank"
+                      rel="noreferrer"
+                      data-testid="link-instagram"
+                      className="w-11 h-11 border border-gray-700 flex items-center justify-center hover-lb-bg transition-all"
+                    >
                       <Instagram className="w-5 h-5" />
                     </a>
-                    <a href="#" data-testid="link-facebook" className="w-11 h-11 border border-gray-700 flex items-center justify-center hover:bg-yellow-400 hover:border-yellow-400 hover:text-black transition-all">
+                    <a
+                      href={CONTACTS.facebook}
+                      target="_blank"
+                      rel="noreferrer"
+                      data-testid="link-facebook"
+                      className="w-11 h-11 border border-gray-700 flex items-center justify-center hover-lb-bg transition-all"
+                    >
                       <Facebook className="w-5 h-5" />
                     </a>
-                    <a href="#" data-testid="link-whatsapp" className="w-11 h-11 border border-gray-700 flex items-center justify-center hover:bg-yellow-400 hover:border-yellow-400 hover:text-black transition-all">
+                    <a
+                      href={CONTACTS.whatsapp}
+                      target="_blank"
+                      rel="noreferrer"
+                      data-testid="link-whatsapp"
+                      className="w-11 h-11 border border-gray-700 flex items-center justify-center hover-lb-bg transition-all"
+                    >
                       <MessageCircle className="w-5 h-5" />
                     </a>
                   </div>
+                  <p className="text-gray-500 text-xs mt-4">WhatsApp: +213 798 22 70 26</p>
                 </div>
 
                 <div className="text-right">
                   <div className="text-xs uppercase tracking-widest text-gray-500 mb-2">Thanks for visiting</div>
-                  <div className="text-2xl font-black text-yellow-400">NERDSH</div>
+                  <div className="text-2xl font-black" style={{ color: LB }}>NERDSH</div>
                   <div className="text-xs text-gray-600 mt-2">© {new Date().getFullYear()} Amine Kadi</div>
                 </div>
               </div>
