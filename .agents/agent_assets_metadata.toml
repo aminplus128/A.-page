@@ -1,0 +1,26 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "2rqEEbYnebwxDt_U8K8sb"
+uri = "file://artifacts/portfolio/public/images/hero-bg.png"
+type = "image"
+title = "Hero dark neon abstract art"
+
+[[generated]]
+id = "lbHYiCN4StzXWJpBm6Yof"
+uri = "file://artifacts/portfolio/public/images/projects-design.png"
+type = "image"
+title = "Creative design composition"
+
+[[generated]]
+id = "1bTd59flL8Ka8eO-0kWLR"
+uri = "file://artifacts/portfolio/public/images/projects-video.png"
+type = "image"
+title = "Video editing rhythm graphic"
+
+[[generated]]
+id = "-1l3bFx8LUt9Dw3lwr8fq"
+uri = "file://artifacts/portfolio/public/images/projects-art.png"
+type = "image"
+title = "Digital drawing artwork"
