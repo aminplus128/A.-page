@@ -106,6 +106,7 @@
 }
 
 .lang-ar { font-family: 'Milligram Arabic', sans-serif; }
+.num-en { font-family: 'Inter', sans-serif !important; }
 
 .lb-bg { background-color: rgb(113, 177, 201); }
 .lb-text { color: rgb(113, 177, 201); }

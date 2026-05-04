@@ -400,7 +400,7 @@ export default function Home() {
                   <div className="mt-8 grid grid-cols-2 gap-4">
                     {t.about.stats.map((stat) => (
                       <div key={stat.label} className="bg-white border border-gray-200 p-4" data-testid={`stat-${stat.label}`}>
-                        <div className="text-xl font-black" style={{ color: LB }}>{stat.value}</div>
+                        <div className="text-xl font-black num-en" style={{ color: LB }}>{stat.value}</div>
                         <div className="text-xs text-gray-400 uppercase tracking-widest mt-1">{stat.label}</div>
                       </div>
                     ))}
@@ -450,7 +450,7 @@ export default function Home() {
                           <Icon className="w-4 h-4" style={{ color: LB } as React.CSSProperties} />
                           <span className="text-sm font-semibold">{name}</span>
                         </div>
-                        <span className="text-xs font-bold text-gray-400">{skillScores[idx] * 10}%</span>
+                        <span className="text-xs font-bold text-gray-400 num-en">{skillScores[idx] * 10}%</span>
                       </div>
                       <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
                         <motion.div
@@ -539,7 +539,7 @@ export default function Home() {
               <div className="px-7 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4" style={{ backgroundColor: LB }} data-testid="pricing-banner">
                 <div>
                   <div className="text-xs font-bold uppercase tracking-widest text-white/70 mb-1">{t.services.pricing}</div>
-                  <div className="text-2xl font-black text-white">{t.services.pricingValue}</div>
+                  <div className="text-2xl font-black text-white num-en">{t.services.pricingValue}</div>
                   <div className="text-sm text-white/80 mt-1">{t.services.pricingNote}</div>
                 </div>
                 <button
