@@ -1,236 +1,431 @@
-import React from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Video, Mic, PenTool, Code, Send, Instagram, Facebook, MessageCircle } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { Video, Mic, PenTool, Code, Instagram, Facebook, MessageCircle, Menu, X } from "lucide-react";
+import profilePhoto from "@assets/Picsart_26-05-04_08-31-50-243_1777880081499.png";
+import profileIcon from "@assets/New_Project_[BD24D3A]_1777880145387.png";
+
+const NAV_ITEMS = ["Home", "About", "Skills", "Works", "Services", "Contact"];
+
+const skills = [
+  { name: "Video Editing", score: 7, icon: Video },
+  { name: "Voice Acting", score: 6, icon: Mic },
+  { name: "Drawing", score: 4, icon: PenTool },
+  { name: "Programming", score: 1, icon: Code },
+];
+
+const projects = [
+  {
+    id: "design",
+    number: "01",
+    title: "Creative Personal Designs",
+    desc: "A collection of designs to improve skills in color theory and visual composition.",
+    tag: "Visual Design",
+  },
+  {
+    id: "video",
+    number: "02",
+    title: "Short Video Editing",
+    desc: "Short videos using Alight Motion, focusing on visual rhythm and smooth transitions.",
+    tag: "Video Editing",
+  },
+  {
+    id: "art",
+    number: "03",
+    title: "Digital Art",
+    desc: "Digital drawing to refine artistic style and control.",
+    tag: "Digital Art",
+  },
+  {
+    id: "voice",
+    number: "04",
+    title: "Voice Samples",
+    desc: "Voice performances in a calm, expressive style in Arabic and English.",
+    tag: "Voice Acting",
+  },
+];
+
+function Sidebar({ active, onNav }: { active: string; onNav: (s: string) => void }) {
+  return (
+    <aside className="flex flex-col items-center py-8 px-4 bg-white border-r border-gray-200 h-full">
+      <div className="mb-6">
+        <img
+          src={profileIcon}
+          alt="Nardsh logo"
+          className="w-14 h-14 rounded-full object-cover border-2 border-yellow-400"
+          data-testid="img-sidebar-logo"
+        />
+      </div>
+      <nav className="flex flex-col gap-1 w-full flex-1" data-testid="nav-sidebar">
+        {NAV_ITEMS.map((item) => (
+          <button
+            key={item}
+            onClick={() => onNav(item)}
+            data-testid={`nav-link-${item.toLowerCase()}`}
+            className={`text-left text-xs font-semibold uppercase tracking-widest px-3 py-2 rounded transition-all ${
+              active === item
+                ? "bg-yellow-400 text-black"
+                : "text-gray-500 hover:text-black hover:bg-gray-100"
+            }`}
+          >
+            {item}
+          </button>
+        ))}
+      </nav>
+      <div className="flex flex-col gap-3 mt-6" data-testid="sidebar-socials">
+        <a href="#" data-testid="sidebar-link-instagram" className="text-gray-400 hover:text-yellow-500 transition-colors">
+          <Instagram className="w-4 h-4" />
+        </a>
+        <a href="#" data-testid="sidebar-link-facebook" className="text-gray-400 hover:text-yellow-500 transition-colors">
+          <Facebook className="w-4 h-4" />
+        </a>
+        <a href="#" data-testid="sidebar-link-whatsapp" className="text-gray-400 hover:text-yellow-500 transition-colors">
+          <MessageCircle className="w-4 h-4" />
+        </a>
+      </div>
+    </aside>
+  );
+}
 
 export default function Home() {
+  const [activeNav, setActiveNav] = useState("Home");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id.toLowerCase());
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+    setActiveNav(id);
+    setMobileMenuOpen(false);
+  };
+
   return (
-    <div className="relative min-h-screen bg-background text-foreground overflow-hidden">
-      <div className="noise-overlay"></div>
-      
-      {/* Navigation */}
-      <nav className="fixed top-0 left-0 w-full z-40 p-6 mix-blend-difference flex justify-between items-center">
-        <div className="font-display font-bold text-2xl tracking-tighter uppercase text-white" data-testid="text-logo">NARDSH</div>
-        <Button variant="outline" className="rounded-none border-white text-white hover:bg-white hover:text-black font-mono uppercase text-xs" data-testid="button-nav-contact">
-          Available for work
-        </Button>
-      </nav>
+    <div className="flex min-h-screen bg-gray-50 font-sans">
+      {/* Desktop Sidebar */}
+      <div className="hidden md:flex w-36 lg:w-44 shrink-0 fixed top-0 left-0 h-screen z-30">
+        <Sidebar active={activeNav} onNav={scrollToSection} />
+      </div>
 
-      {/* Hero Section */}
-      <section className="relative min-h-[100dvh] flex flex-col justify-center px-6 md:px-12 lg:px-24 z-10 pt-20">
-        <div className="absolute inset-0 z-0">
-          <img 
-            src="/images/hero-bg.png" 
-            alt="Abstract creative background" 
-            className="w-full h-full object-cover opacity-40 mix-blend-luminosity"
-            data-testid="img-hero-bg"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+      {/* Mobile Top Bar */}
+      <div className="md:hidden fixed top-0 left-0 right-0 z-30 bg-white border-b border-gray-200 flex items-center justify-between px-4 py-3">
+        <div className="flex items-center gap-2">
+          <img src={profileIcon} alt="logo" className="w-8 h-8 rounded-full border border-yellow-400" />
+          <span className="font-bold text-sm uppercase tracking-widest">Nardsh</span>
         </div>
+        <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} data-testid="button-mobile-menu">
+          {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
+      </div>
 
-        <div className="relative z-10 max-w-5xl">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <Badge variant="outline" className="mb-6 rounded-none border-primary text-primary font-mono bg-primary/10 px-3 py-1" data-testid="badge-role">
-              CONTENT CREATOR / DIGITAL CREATIVE
-            </Badge>
-            <h1 className="text-6xl md:text-8xl lg:text-[10rem] font-display font-bold leading-[0.85] tracking-tighter mb-6 text-white" data-testid="text-hero-name">
-              <span className="block">AMINE</span>
-              <span className="block text-transparent" style={{ WebkitTextStroke: "2px #8B5CF6" }}>KADI</span>
-            </h1>
-          </motion.div>
-
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.4, duration: 0.8 }}
-            className="flex flex-col md:flex-row gap-6 md:items-end mt-12"
-          >
-            <p className="max-w-md text-lg md:text-xl text-muted-foreground font-light leading-relaxed" data-testid="text-hero-desc">
-              1.5 years building an underground aesthetic. Design, video editing, and digital art crafted entirely on mobile.
-            </p>
-            <Button className="rounded-none bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-6 text-lg font-mono w-fit" data-testid="button-hero-explore">
-              Explore my world <ArrowRight className="ml-2 w-5 h-5" />
-            </Button>
-          </motion.div>
+      {/* Mobile Menu Dropdown */}
+      {mobileMenuOpen && (
+        <div className="md:hidden fixed top-14 left-0 right-0 z-20 bg-white border-b border-gray-200 shadow-md px-4 py-3 flex flex-col gap-2">
+          {NAV_ITEMS.map((item) => (
+            <button
+              key={item}
+              onClick={() => scrollToSection(item)}
+              className="text-left text-xs font-semibold uppercase tracking-widest px-3 py-2 rounded hover:bg-yellow-400 transition-all"
+              data-testid={`mobile-nav-${item.toLowerCase()}`}
+            >
+              {item}
+            </button>
+          ))}
         </div>
-      </section>
+      )}
 
-      {/* Skills Section */}
-      <section className="py-24 px-6 md:px-12 lg:px-24 bg-card border-y border-border relative z-10" data-testid="section-skills">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-            <div>
-              <h2 className="text-4xl md:text-6xl font-display font-bold mb-8" data-testid="text-skills-heading">Raw<br/>Proficiency</h2>
-              <p className="text-muted-foreground font-mono mb-8 max-w-sm">No excuses. High-tier creative output generated through resourcefulness and constraint.</p>
-              
-              <div className="flex flex-wrap gap-3" data-testid="list-tools">
-                {["Godot", "Alight Motion", "PicsArt", "IbisPaint"].map(tool => (
-                  <Badge key={tool} variant="secondary" className="rounded-none font-mono py-1.5 px-3 bg-secondary/10 text-secondary border border-secondary/20">
-                    {tool}
-                  </Badge>
-                ))}
+      {/* Main content */}
+      <main className="flex-1 md:ml-36 lg:ml-44 pt-14 md:pt-0">
+
+        {/* HERO */}
+        <section id="home" className="min-h-screen flex items-center bg-white px-8 md:px-14 lg:px-20 py-16">
+          <div className="flex flex-col-reverse md:flex-row items-center gap-10 w-full max-w-5xl mx-auto">
+            <motion.div
+              className="flex-1"
+              initial={{ opacity: 0, x: -30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6 }}
+            >
+              <p className="text-gray-400 font-semibold uppercase tracking-widest text-sm mb-2" data-testid="text-hero-greeting">Hi There!</p>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-black uppercase leading-tight mb-3" data-testid="text-hero-name">
+                I'm <span className="text-yellow-400">Nardsh</span>
+              </h1>
+              <div className="inline-block bg-yellow-400 text-black text-xs font-bold uppercase tracking-widest px-3 py-1 mb-5" data-testid="badge-role">
+                Content Creator / Digital Creative
               </div>
-            </div>
+              <p className="text-gray-500 text-sm leading-relaxed mb-8 max-w-sm" data-testid="text-hero-desc">
+                1.5 years of creative work in video editing, design, digital art, and voice acting — all built on mobile.
+              </p>
+              <button
+                onClick={() => scrollToSection("Contact")}
+                className="bg-black text-white text-xs font-bold uppercase tracking-widest px-6 py-3 hover:bg-yellow-400 hover:text-black transition-all"
+                data-testid="button-hero-contact"
+              >
+                Contact Me
+              </button>
+            </motion.div>
 
-            <div className="flex flex-col gap-8 justify-center">
-              {[
-                { name: "Video Editing", score: 7, icon: Video, color: "bg-primary" },
-                { name: "Voice Acting", score: 6, icon: Mic, color: "bg-secondary" },
-                { name: "Drawing", score: 4, icon: PenTool, color: "bg-white" },
-                { name: "Programming", score: 1, icon: Code, color: "bg-muted" },
-              ].map((skill, idx) => (
-                <div key={skill.name} className="group" data-testid={`skill-bar-${skill.name.toLowerCase().replace(' ', '-')}`}>
-                  <div className="flex justify-between items-end mb-2 font-mono text-sm">
-                    <span className="flex items-center gap-2 text-white">
-                      <skill.icon className="w-4 h-4" /> {skill.name}
-                    </span>
-                    <span className="text-muted-foreground">{skill.score}/10</span>
-                  </div>
-                  <div className="h-2 w-full bg-muted relative overflow-hidden">
-                    <motion.div 
-                      className={`absolute top-0 left-0 h-full ${skill.color}`}
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${skill.score * 10}%` }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 1, delay: idx * 0.1, ease: "easeOut" }}
-                    />
+            <motion.div
+              className="flex-shrink-0"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              <div className="relative w-52 h-52 md:w-64 md:h-64">
+                <div className="absolute inset-0 rounded-full border-4 border-yellow-400"></div>
+                <img
+                  src={profilePhoto}
+                  alt="Amine Kadi - Nardsh"
+                  className="w-full h-full rounded-full object-cover"
+                  data-testid="img-hero-profile"
+                />
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* ABOUT */}
+        <section id="about" className="py-20 px-8 md:px-14 lg:px-20 bg-gray-50">
+          <div className="max-w-5xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+            >
+              <div className="flex items-center gap-4 mb-10">
+                <div className="w-1 h-10 bg-yellow-400"></div>
+                <h2 className="text-3xl md:text-4xl font-black uppercase" data-testid="text-about-heading">About Me</h2>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+                <div>
+                  <p className="text-gray-600 leading-relaxed mb-6 text-sm" data-testid="text-about-desc">
+                    I'm <strong>Amine Kadi</strong>, known as Nardsh — a content creator and digital creative specializing in design, video editing, and artistic work. My goal is to develop my skills, expand my opportunities, and build a strong presence in freelancing and content creation.
+                  </p>
+                  <p className="text-gray-600 leading-relaxed text-sm">
+                    I work entirely on mobile — proof that creativity isn't about the tools you have, it's about what you do with them.
+                  </p>
+
+                  <div className="mt-8 grid grid-cols-2 gap-4">
+                    {[
+                      { label: "Experience", value: "1.5 Yrs" },
+                      { label: "Projects", value: "4+" },
+                      { label: "Languages", value: "AR / EN" },
+                      { label: "Device", value: "Mobile" },
+                    ].map((stat) => (
+                      <div key={stat.label} className="bg-white border border-gray-200 p-4" data-testid={`stat-${stat.label.toLowerCase()}`}>
+                        <div className="text-xl font-black text-yellow-500">{stat.value}</div>
+                        <div className="text-xs text-gray-400 uppercase tracking-widest mt-1">{stat.label}</div>
+                      </div>
+                    ))}
                   </div>
                 </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Projects Section */}
-      <section className="py-32 px-6 md:px-12 lg:px-24 relative z-10" data-testid="section-projects">
-        <h2 className="text-5xl md:text-7xl font-display font-bold mb-16 text-center" data-testid="text-projects-heading">Selected<br/>Works</h2>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-7xl mx-auto">
-          <Card className="rounded-none border-border bg-transparent overflow-hidden group cursor-pointer" data-testid="card-project-design">
-            <div className="relative aspect-[4/3] overflow-hidden bg-muted">
-              <img src="/images/projects-design.png" alt="Creative Design" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100" />
-              <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60"></div>
-              <div className="absolute bottom-0 left-0 p-6 w-full transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0">
-                <div className="font-mono text-xs text-primary mb-2">01 — VISUAL COMPOSITION</div>
-                <h3 className="text-2xl font-display font-bold text-white mb-2">Creative Personal Designs</h3>
-                <p className="text-muted-foreground text-sm font-light opacity-0 transition-opacity duration-300 group-hover:opacity-100">Exploring color theory and structured visual chaos.</p>
+                <div>
+                  <div className="bg-yellow-400 text-black text-xs font-bold uppercase tracking-widest px-3 py-1 inline-block mb-4">Tools I Use</div>
+                  <div className="grid grid-cols-2 gap-3" data-testid="list-tools">
+                    {["Godot", "Alight Motion", "PicsArt", "IbisPaint"].map((tool) => (
+                      <div key={tool} className="flex items-center gap-2 bg-white border border-gray-200 px-4 py-3">
+                        <div className="w-2 h-2 bg-yellow-400 rounded-full shrink-0"></div>
+                        <span className="text-sm font-semibold">{tool}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-6 bg-black text-white p-5">
+                    <div className="text-xs font-bold uppercase tracking-widest text-yellow-400 mb-3">Work Style</div>
+                    <ul className="space-y-2 text-sm text-gray-300">
+                      <li>— Independent & focused</li>
+                      <li>— Committed to deadlines</li>
+                      <li>— Calm under pressure</li>
+                      <li>— Open to revisions</li>
+                    </ul>
+                  </div>
+                </div>
               </div>
-            </div>
-          </Card>
-
-          <Card className="rounded-none border-border bg-transparent overflow-hidden group cursor-pointer" data-testid="card-project-video">
-            <div className="relative aspect-[4/3] overflow-hidden bg-muted">
-              <img src="/images/projects-video.png" alt="Video Editing" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100" />
-              <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60"></div>
-              <div className="absolute bottom-0 left-0 p-6 w-full transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0">
-                <div className="font-mono text-xs text-secondary mb-2">02 — ALIGHT MOTION</div>
-                <h3 className="text-2xl font-display font-bold text-white mb-2">Short Video Editing</h3>
-                <p className="text-muted-foreground text-sm font-light opacity-0 transition-opacity duration-300 group-hover:opacity-100">Focusing on visual rhythm and smooth transitions.</p>
-              </div>
-            </div>
-          </Card>
-
-          <Card className="rounded-none border-border bg-transparent overflow-hidden group cursor-pointer md:col-span-2" data-testid="card-project-art">
-            <div className="relative aspect-[21/9] overflow-hidden bg-muted">
-              <img src="/images/projects-art.png" alt="Digital Art" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100" />
-              <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60"></div>
-              <div className="absolute bottom-0 left-0 p-8 w-full transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0">
-                <div className="font-mono text-xs text-white mb-2">03 — IBISPAINT</div>
-                <h3 className="text-3xl font-display font-bold text-white mb-2">Digital Art</h3>
-                <p className="text-muted-foreground text-sm font-light max-w-md opacity-0 transition-opacity duration-300 group-hover:opacity-100">Refining artistic style and control through raw digital drawing techniques.</p>
-              </div>
-            </div>
-          </Card>
-        </div>
-      </section>
-
-      {/* Services & Pricing */}
-      <section className="py-24 px-6 md:px-12 lg:px-24 bg-primary text-primary-foreground relative z-10" data-testid="section-services">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16">
-          <div>
-            <h2 className="text-5xl md:text-7xl font-display font-bold mb-8 text-black mix-blend-overlay">Services<br/>& Rates</h2>
-            <p className="text-xl font-mono opacity-90 mb-12">Starting from $8–10 depending on complexity.</p>
-            
-            <div className="space-y-8">
-              <div className="border-l-4 border-black pl-6 py-2" data-testid="service-video">
-                <h3 className="text-2xl font-display font-bold mb-2">Video Editing</h3>
-                <ul className="space-y-2 font-mono text-sm opacity-80">
-                  <li>— Short-form (YouTube / Reels)</li>
-                  <li>— Creative ideas based on client needs</li>
-                  <li>— Delivery depends on complexity</li>
-                </ul>
-              </div>
-              <div className="border-l-4 border-black pl-6 py-2" data-testid="service-voice">
-                <h3 className="text-2xl font-display font-bold mb-2">Voice Acting</h3>
-                <ul className="space-y-2 font-mono text-sm opacity-80">
-                  <li>— Voice type: Calm, expressive</li>
-                  <li>— Languages: Arabic / English</li>
-                  <li>— Samples available upon request</li>
-                </ul>
-              </div>
-            </div>
+            </motion.div>
           </div>
-          
-          <div className="bg-black/10 p-8 md:p-12 flex flex-col justify-center border border-black/20">
-            <h3 className="font-mono text-xl mb-6 text-black uppercase font-bold tracking-widest">Work Protocol</h3>
-            <ul className="space-y-6 font-sans text-lg">
-              <li className="flex items-start gap-4">
-                <div className="mt-1 w-2 h-2 bg-black rounded-full" />
-                <p>Prefers working independently to maintain creative focus.</p>
-              </li>
-              <li className="flex items-start gap-4">
-                <div className="mt-1 w-2 h-2 bg-black rounded-full" />
-                <p>Strict commitment to deadlines. No excuses.</p>
-              </li>
-              <li className="flex items-start gap-4">
-                <div className="mt-1 w-2 h-2 bg-black rounded-full" />
-                <p>Handles pressure calmly and efficiently.</p>
-              </li>
-              <li className="flex items-start gap-4">
-                <div className="mt-1 w-2 h-2 bg-black rounded-full" />
-                <p>Open to revisions. The final product must be right.</p>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Footer / Contact */}
-      <footer className="py-32 px-6 md:px-12 lg:px-24 bg-card border-t border-border relative z-10" data-testid="section-contact">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-6xl md:text-8xl font-display font-bold mb-8 uppercase" data-testid="text-contact-heading">Let's Build.</h2>
-          <p className="text-xl text-muted-foreground font-mono mb-12 max-w-2xl mx-auto">
-            Ready to elevate your content? Reach out via social channels to discuss your project requirements.
-          </p>
-          
-          <div className="flex justify-center gap-6 mb-24" data-testid="list-socials">
-            <Button variant="outline" size="icon" className="w-16 h-16 rounded-none border-primary text-primary hover:bg-primary hover:text-white" asChild>
-              <a href="#" data-testid="link-instagram"><Instagram className="w-8 h-8" /></a>
-            </Button>
-            <Button variant="outline" size="icon" className="w-16 h-16 rounded-none border-secondary text-secondary hover:bg-secondary hover:text-white" asChild>
-              <a href="#" data-testid="link-facebook"><Facebook className="w-8 h-8" /></a>
-            </Button>
-            <Button variant="outline" size="icon" className="w-16 h-16 rounded-none border-white text-white hover:bg-white hover:text-black" asChild>
-              <a href="#" data-testid="link-whatsapp"><MessageCircle className="w-8 h-8" /></a>
-            </Button>
-          </div>
+        {/* SKILLS */}
+        <section id="skills" className="py-20 px-8 md:px-14 lg:px-20 bg-white">
+          <div className="max-w-5xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+            >
+              <div className="flex items-center gap-4 mb-10">
+                <div className="w-1 h-10 bg-yellow-400"></div>
+                <h2 className="text-3xl md:text-4xl font-black uppercase" data-testid="text-skills-heading">Skills</h2>
+              </div>
 
-          <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-border/50 text-sm font-mono text-muted-foreground">
-            <span>© {new Date().getFullYear()} AMINE KADI (NARDSH)</span>
-            <div className="flex gap-4 mt-4 md:mt-0">
-              <span className="text-secondary">GOAL: 100K YT SUBS</span>
-              <span className="text-primary">MOBILE ONLY</span>
-            </div>
+              <div className="space-y-7 max-w-2xl">
+                {skills.map((skill, idx) => (
+                  <div key={skill.name} data-testid={`skill-${skill.name.toLowerCase().replace(" ", "-")}`}>
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center gap-2">
+                        <skill.icon className="w-4 h-4 text-yellow-500" />
+                        <span className="text-sm font-semibold">{skill.name}</span>
+                      </div>
+                      <span className="text-xs font-bold text-gray-400">{skill.score * 10}%</span>
+                    </div>
+                    <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
+                      <motion.div
+                        className="h-full bg-yellow-400 rounded-full"
+                        initial={{ width: 0 }}
+                        whileInView={{ width: `${skill.score * 10}%` }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.9, delay: idx * 0.12, ease: "easeOut" }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
           </div>
-        </div>
-      </footer>
+        </section>
+
+        {/* WORKS */}
+        <section id="works" className="py-20 px-8 md:px-14 lg:px-20 bg-gray-50">
+          <div className="max-w-5xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+            >
+              <div className="flex items-center gap-4 mb-10">
+                <div className="w-1 h-10 bg-yellow-400"></div>
+                <h2 className="text-3xl md:text-4xl font-black uppercase" data-testid="text-works-heading">Works</h2>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                {projects.map((p, idx) => (
+                  <motion.div
+                    key={p.id}
+                    className="bg-white border border-gray-200 p-6 hover:border-yellow-400 hover:shadow-md transition-all cursor-default"
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4, delay: idx * 0.1 }}
+                    data-testid={`card-project-${p.id}`}
+                  >
+                    <div className="text-3xl font-black text-gray-100 mb-3">{p.number}</div>
+                    <div className="inline-block bg-yellow-400 text-black text-xs font-bold uppercase tracking-widest px-2 py-0.5 mb-3">{p.tag}</div>
+                    <h3 className="text-base font-bold mb-2">{p.title}</h3>
+                    <p className="text-gray-500 text-sm leading-relaxed">{p.desc}</p>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* SERVICES */}
+        <section id="services" className="py-20 px-8 md:px-14 lg:px-20 bg-white">
+          <div className="max-w-5xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+            >
+              <div className="flex items-center gap-4 mb-10">
+                <div className="w-1 h-10 bg-yellow-400"></div>
+                <h2 className="text-3xl md:text-4xl font-black uppercase" data-testid="text-services-heading">Services</h2>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                <div className="border border-gray-200 p-7 hover:border-yellow-400 transition-all" data-testid="service-video">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-10 h-10 bg-yellow-400 flex items-center justify-center">
+                      <Video className="w-5 h-5 text-black" />
+                    </div>
+                    <h3 className="font-black text-lg uppercase">Video Editing</h3>
+                  </div>
+                  <ul className="text-sm text-gray-500 space-y-2">
+                    <li className="flex gap-2"><span className="text-yellow-500 font-bold">—</span> Short-form (YouTube / Reels)</li>
+                    <li className="flex gap-2"><span className="text-yellow-500 font-bold">—</span> Creative ideas based on client needs</li>
+                    <li className="flex gap-2"><span className="text-yellow-500 font-bold">—</span> Delivery depends on complexity</li>
+                  </ul>
+                </div>
+
+                <div className="border border-gray-200 p-7 hover:border-yellow-400 transition-all" data-testid="service-voice">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-10 h-10 bg-yellow-400 flex items-center justify-center">
+                      <Mic className="w-5 h-5 text-black" />
+                    </div>
+                    <h3 className="font-black text-lg uppercase">Voice Acting</h3>
+                  </div>
+                  <ul className="text-sm text-gray-500 space-y-2">
+                    <li className="flex gap-2"><span className="text-yellow-500 font-bold">—</span> Voice type: Calm, expressive</li>
+                    <li className="flex gap-2"><span className="text-yellow-500 font-bold">—</span> Languages: Arabic / English</li>
+                    <li className="flex gap-2"><span className="text-yellow-500 font-bold">—</span> Samples available upon request</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="bg-yellow-400 px-7 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4" data-testid="pricing-banner">
+                <div>
+                  <div className="text-xs font-bold uppercase tracking-widest text-black/60 mb-1">Pricing</div>
+                  <div className="text-2xl font-black text-black">Starting from $8 – $10</div>
+                  <div className="text-sm text-black/70 mt-1">Depending on project complexity</div>
+                </div>
+                <button
+                  onClick={() => scrollToSection("Contact")}
+                  className="bg-black text-white text-xs font-bold uppercase tracking-widest px-6 py-3 hover:bg-white hover:text-black transition-all shrink-0"
+                  data-testid="button-services-contact"
+                >
+                  Get a Quote
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* CONTACT */}
+        <section id="contact" className="py-20 px-8 md:px-14 lg:px-20 bg-black text-white">
+          <div className="max-w-5xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+            >
+              <div className="flex items-center gap-4 mb-10">
+                <div className="w-1 h-10 bg-yellow-400"></div>
+                <h2 className="text-3xl md:text-4xl font-black uppercase" data-testid="text-contact-heading">Contact</h2>
+              </div>
+
+              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-10">
+                <div>
+                  <p className="text-gray-400 text-sm mb-6 max-w-sm leading-relaxed">
+                    Feel free to reach out via any of the platforms below. Ready to discuss your next project.
+                  </p>
+                  <div className="flex gap-4" data-testid="list-socials">
+                    <a href="#" data-testid="link-instagram" className="w-11 h-11 border border-gray-700 flex items-center justify-center hover:bg-yellow-400 hover:border-yellow-400 hover:text-black transition-all">
+                      <Instagram className="w-5 h-5" />
+                    </a>
+                    <a href="#" data-testid="link-facebook" className="w-11 h-11 border border-gray-700 flex items-center justify-center hover:bg-yellow-400 hover:border-yellow-400 hover:text-black transition-all">
+                      <Facebook className="w-5 h-5" />
+                    </a>
+                    <a href="#" data-testid="link-whatsapp" className="w-11 h-11 border border-gray-700 flex items-center justify-center hover:bg-yellow-400 hover:border-yellow-400 hover:text-black transition-all">
+                      <MessageCircle className="w-5 h-5" />
+                    </a>
+                  </div>
+                </div>
+
+                <div className="text-right">
+                  <div className="text-xs uppercase tracking-widest text-gray-500 mb-2">Thanks for visiting</div>
+                  <div className="text-2xl font-black text-yellow-400">NARDSH</div>
+                  <div className="text-xs text-gray-600 mt-2">© {new Date().getFullYear()} Amine Kadi</div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+      </main>
     </div>
   );
 }
