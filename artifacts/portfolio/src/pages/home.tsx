@@ -255,7 +255,7 @@ export default function Home() {
   };
 
   return (
-    <div className="flex min-h-screen bg-gray-50 font-sans" dir={t.dir}>
+    <div className={`flex min-h-screen bg-gray-50 font-sans ${lang === "ar" ? "lang-ar" : ""}`} dir={t.dir}>
       {/* Desktop Sidebar */}
       <div className={`hidden md:flex w-36 lg:w-44 shrink-0 fixed top-0 h-screen z-30 ${t.dir === "rtl" ? "right-0" : "left-0"}`}>
         <Sidebar active={activeNav} onNav={scrollToSection} t={t} />

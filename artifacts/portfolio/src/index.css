@@ -90,6 +90,21 @@
   }
 }
 
+@font-face {
+  font-family: 'Milligram Arabic';
+  src: url('/fonts/Milligram-Arabic-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Milligram Arabic';
+  src: url('/fonts/Milligram-Arabic-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+.lang-ar { font-family: 'Milligram Arabic', sans-serif; }
+
 .lb-bg { background-color: rgb(113, 177, 201); }
 .lb-text { color: rgb(113, 177, 201); }
 .lb-border { border-color: rgb(113, 177, 201); }
